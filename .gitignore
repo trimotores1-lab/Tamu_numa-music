@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LE BUSINESS AO 🇦🇴 | Gabriel Aires</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --ios-blue: #007AFF;
+            --glass: rgba(255, 255, 255, 0.7);
+            --border: rgba(255, 255, 255, 0.3);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: #f0f2f5;
+            margin: 0;
+            font-family: -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Animação de Entrada --- */
+        #splash {
+            position: fixed;
+            inset: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        /* --- Estilo Glassmorphism iOS --- */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        /* --- Login e Cadastro --- */
+        .auth-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .auth-container input, .auth-container select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            background: rgba(255,255,255,0.8);
+        }
+
+        .btn-blue {
+            background: var(--ios-blue);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* --- Feed de Produtos --- */
+        #app-content { display: none; padding-bottom: 100px; }
+        
+        .header-top {
+            padding: 20px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-card {
+            background: white;
+            margin: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .product-img { height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center; }
+
+        .product-info { padding: 15px; }
+
+        .price-tag { color: #2ecc71; font-weight: bold; font-size: 1.2rem; }
+
+        /* --- Rodapé (Menu & Carrinho) --- */
+        .bottom-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 70px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 500;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #333;
+            text-align: center;
+            font-size: 0.7rem;
+        }
+
+        .nav-btn i { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+
+        /* --- Painel Admin --- */
+        #admin-panel { display: none; padding: 20px; background: #f4f4f4; min-height: 100vh; }
+        .admin-stat { background: white; padding: 20px; border-radius: 15px; margin-bottom: 10px; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="splash">
+        <h1 style="color: var(--ios-blue);">LE BUSINESS AO 🇦🇴</h1>
+        <p>Conectando Angola ao Futuro</p>
+    </div>
+
+    <div id="auth-screen" class="auth-container glass">
+        <h2 id="auth-title">Entrar</h2>
+        <input type="text" id="user_input" placeholder="Usuário">
+        <input type="password" id="pass_input" placeholder="Senha">
+        
+        <div id="register-fields" class="hidden">
+            <input type="text" placeholder="Nome Completo (BI)">
+            <input type="text" placeholder="Número de Telefone">
+            <input type="number" placeholder="Idade">
+            <select>
+                <option>Conta Comprador</option>
+                <option>Conta Vendedor</option>
+            </select>
+            <p style="font-size: 11px; margin-top: 5px;">Foto do BI (Frente e Verso)</p>
+            <input type="file" multiple>
+        </div>
+
+        <button class="btn-blue" onclick="validarLogin()">Aceder à Plataforma</button>
+        <p onclick="toggleReg()" style="margin-top: 15px; font-size: 13px; cursor: pointer;">Ainda não tem conta? **Crie aqui**</p>
+    </div>
+
+    <div id="app-content">
+        <div class="header-top">
+            <h3>Explorar Produtos 🇦🇴</h3>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img"><i class="fas fa-image fa-3x" style="color: #ccc;"></i></div>
+            <div class="product-info">
+                <h4>iPhone 15 Pro Max (Novo)</h4>
+                <p class="price-tag">850.000 Kz</p>
+                <p style="font-size: 12px; color: grey;">ID: 99281 | Vendedor: Luanda_Store</p>
+                <button class="btn-blue" style="margin-top: 10px;" onclick="iniciarCompra()">🛒 Comprar Agora</button>
+            </div>
+        </div>
+
+        <div class="bottom-bar glass">
+            <button class="nav-btn"><i class="fas fa-home"></i>Início</button>
+            <button class="nav-btn"><i class="fas fa-search"></i>Pesquisar</button>
+            <button class="nav-btn" onclick="verCarrinho()"><i class="fas fa-shopping-cart"></i>Carrinho</button>
+            <button class="nav-btn" onclick="abrirConfig()"><i class="fas fa-cog"></i>Ajustes</button>
+        </div>
+    </div>
+
+    <div id="admin-panel">
+        <div class="glass" style="padding: 20px; background: #1a1a1a; color: white;">
+            <h2>Painel Admin: Gabriel Aires</h2>
+            <p>Código de Acesso: 011017</p>
+        </div>
+        
+        <div class="admin-stat">
+            <h4>💰 Controlo de Saldo</h4>
+            <button class="btn-blue" style="width: auto; padding: 5px 15px;">Aumentar</button>
+            <button class="btn-blue" style="width: auto; padding: 5px 15px; background: red;">Retirar</button>
+        </div>
+
+        <div class="admin-stat">
+            <h4>📦 Pedidos Pendentes</h4>
+            <p>Aguardando confirmação de IBAN...</p>
+            <hr>
+            <p><strong>Usuário:</strong> Cliente_01 | <strong>Valor:</strong> 850.000 Kz</p>
+            <button class="btn-blue" style="background: #2ecc71;">Gerar Factura IA</button>
+        </div>
+        
+        <button class="btn-blue" style="background: #333;" onclick="location.reload()">Sair do Sistema</button>
+    </div>
+
+    <script>
+        // Animação de Splash
+        setTimeout(() => {
+            document.getElementById('splash').style.display = 'none';
+        }, 3000);
+
+        function toggleReg() {
+            const fields = document.getElementById('register-fields');
+            const title = document.getElementById('auth-title');
+            fields.classList.toggle('hidden');
+            title.innerText = fields.classList.contains('hidden') ? 'Entrar' : 'Criar Nova Conta';
+        }
+
+        function validarLogin() {
+            const u = document.getElementById('user_input').value;
+            const p = document.getElementById('pass_input').value;
+
+            // Login Admin solicitado
+            if ((u === "admin_Aires" && p === "Brunomiguel003") || (u === "admin" && p === "011017")) {
+                alert("Acesso Administrativo Concedido");
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+            } else if (u !== "" && p !== "") {
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('app-content').style.display = 'block';
+            } else {
+                alert("Dados incorretos!");
+            }
+        }
+
+        function iniciarCompra() {
+            const msg = `Para pagar, utilize o IBAN:\n0055 0000 2341 2025 1018 9\n\nO valor ficará CONGELADO até receber o produto.\nTaxa de 10% aplicada à transação.`;
+            alert(msg);
+            alert("Já pagou? Clique em OK para enviar o comprovativo ao Admin no Suporte.");
+            window.open("https://wa.me/seunumerodeadmin", "_blank"); // Simulação de chat suporte
+        }
+
+        function abrirConfig() {
+            alert("Configurações:\n- Modo Escuro\n- Idioma (Português/Inglês)\n- Suporte Oficial\n- Denunciar Vendedor\n- Excluir Conta");
+        }
+    </script>
+</body>
+</html>
